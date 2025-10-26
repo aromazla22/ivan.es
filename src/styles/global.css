@@ -1,1 +1,78 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* --- Theme Tokens --- */
+@theme {
+  --color-prussian: #0b3d5c;
+  --color-silver-dark: #1d1e22;
+  --color-silver-mid: #2b2d31;
+  --color-silver-light: #3b3e45;
+  --font-sans: Poppins, system-ui, 'Segoe UI', Inter, Roboto, Arial, sans-serif;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply text-neutral-100 font-sans;
+  background: linear-gradient(
+    160deg,
+    var(--color-silver-dark),
+    var(--color-silver-mid),
+    var(--color-silver-light)
+  );
+  background-size: 200% 200%;
+  animation: subtleShift 12s ease-in-out infinite alternate;
+}
+
+/* Slight animated metallic shimmer */
+@keyframes subtleShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Typography */
+.h1 {
+  @apply text-3xl md:text-4xl font-extrabold tracking-tight text-center;
+}
+.subtle {
+  @apply text-sm text-neutral-300 text-center;
+}
+
+/* Metallic gradient text */
+.text-metal {
+  background: linear-gradient(90deg, #f2f2f2 0%, #cfcfcf 40%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Divider line with accent */
+.accent-divider {
+  height: 2px;
+  width: 80px;
+  margin: 1.5rem auto;
+  background: linear-gradient(90deg, #0b3d5c 0%, #4784a8 100%);
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+/* LinkedIn button */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold transition text-white;
+}
+.btn-linkedin {
+  background: linear-gradient(90deg, #0b3d5c, #106297);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.btn-linkedin:hover {
+  filter: brightness(1.15);
+}
+
+/* Footer text */
+.footer-note {
+  @apply text-[11px] text-neutral-400 text-center mt-8;
+}
